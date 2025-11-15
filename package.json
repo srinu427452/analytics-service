@@ -1,0 +1,24 @@
+{
+  "name": "analytics-service",
+  "version": "1.0.0",
+  "main": "src/ingestion/server.js",
+  "scripts": {
+    "start:ingestion": "node src/ingestion/server.js",
+    "start:reporting": "node src/reporting/server.js",
+    "start:worker": "node src/processor/worker.js",
+    "start:all": "concurrently \"npm: start:ingestion\" \"npm: start:reporting\" \"npm: start:worker\""
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "bullmq": "^1.76.0",
+    "ioredis": "^5.3.2",
+    "joi": "^17.9.2",
+    "pg": "^8.11.0",
+    "winston": "^3.9.0",
+    "dotenv": "^16.1.4",
+    "morgan": "^1.10.0",
+    "helmet": "^7.0.0",
+    "express-rate-limit": "^6.8.0",
+    "concurrently": "^8.2.0"
+  }
+}
